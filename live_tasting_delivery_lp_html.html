@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live試食会 無料デリバリー申込</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+
+    body {
+      background: #f7f3ec;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+      url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400&auto=format&fit=crop') center/cover;
+      color: white;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .hero-flex {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .live {
+      font-size: 72px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .live span {
+      color: #ffd400;
+    }
+
+    .subcopy {
+      margin-top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .description {
+      margin-top: 16px;
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .delivery-box {
+      background: #d50000;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      min-width: 280px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .delivery-box h2 {
+      font-size: 58px;
+      color: #ffe600;
+      line-height: 1;
+    }
+
+    .delivery-box p {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .tanaka {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 30px;
+      background: rgba(255,255,255,.1);
+      padding: 18px;
+      border-radius: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .tanaka img {
+      width: 120px;
+      border-radius: 14px;
+    }
+
+    .tanaka-comment {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+
+    .section {
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      color: #c40000;
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #c40000;
+      margin-bottom: 8px;
+    }
+
+    .form-wrap {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,.1);
+    }
+
+    form {
+      display: grid;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #129b00;
+      color: white;
+      border: none;
+      padding: 20px;
+      border-radius: 16px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      opacity: .9;
+      transform: translateY(-2px);
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+
+    footer {
+      background: #c40000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+    @media(max-width:768px){
+      .live {
+        font-size: 52px;
+      }
+
+      .subcopy {
+        font-size: 22px;
+      }
+
+      .delivery-box h2 {
+        font-size: 44px;
+      }
+
+      .tanaka {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .form-wrap {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container hero-flex">
+
+      <div class="hero-text">
+        <div class="live">Live<span>試食会</span></div>
+
+        <div class="subcopy">
+          厨房の熱気をそのままに。<br>
+          お店の「次の一皿」をその場で試作・試食。
+        </div>
+
+        <div class="description">
+          ご来場が難しいお客様へ、<br>
+          試食メニューを無料デリバリーいたします。
+        </div>
+
+        <div class="tanaka">
+          <img src="https://i.imgur.com/Hf7s8mR.jpeg" alt="田中">
+          <div class="tanaka-comment">
+            当日、私が配達いたします！<br>
+            どうぞお気軽にご利用ください！<br><br>
+            日本食研 田中
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-box">
+        <h2>無料</h2>
+        <p>デリバリー！</p>
+        <div style="margin-top:10px;font-size:18px;">
+          各開催日20社限定
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">試食メニュー</h2>
+      <p class="section-sub">
+        人気の宴会メニューを無料でお届けします
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800&auto=format&fit=crop" alt="きんぴら">
+          <h3>きんぴらごぼう</h3>
+          <p>1kgチルド</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=800&auto=format&fit=crop" alt="ひじき煮">
+          <h3>ひじき煮</h3>
+          <p>1kgチルド</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1617196038435-b1784cf3d363?q=80&w=800&auto=format&fit=crop" alt="筑前煮">
+          <h3>筑前煮</h3>
+          <p>1kgチルド</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1604908176997-4319b2d70d2d?q=80&w=800&auto=format&fit=crop" alt="浅漬け">
+          <h3>きゅうり浅漬け</h3>
+          <p>500g</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=800&auto=format&fit=crop" alt="海鮮サラダ">
+          <h3>海鮮サラダ</h3>
+          <p>和風ドレッシング付き</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=800&auto=format&fit=crop" alt="カツオたたき">
+          <h3>カツオのたたき</h3>
+          <p>宴会人気メニュー</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="form-wrap">
+
+        <h2 class="section-title">無料デリバリー申込フォーム</h2>
+
+        <form action="https://formsubmit.co/kataoka231738@nihonshokken.co.jp" method="POST">
+
+          <input type="hidden" name="_cc" value="tanaka201006@nihonshokken.co.jp">
+          <input type="hidden" name="_subject" value="【Live試食会】無料デリバリー申込">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div>
+            <label>お店の名前</label>
+            <input type="text" name="shop" required placeholder="例）○○居酒屋">
+          </div>
+
+          <div>
+            <label>ご担当者名</label>
+            <input type="text" name="name" required placeholder="例）田中様">
+          </div>
+
+          <div>
+            <label>電話番号</label>
+            <input type="tel" name="tel" required placeholder="090-1234-5678">
+          </div>
+
+          <div>
+            <label>希望デリバリー日時</label>
+            <select name="date" required>
+              <option value="5/21 11:00〜13:00">5/21 11:00〜13:00</option>
+              <option value="5/25 11:00〜13:00">5/25 11:00〜13:00</option>
+              <option value="6/5 11:00〜13:00">6/5 11:00〜13:00</option>
+            </select>
+          </div>
+
+          <div>
+            <label>試食人数</label>
+            <input type="number" name="people" required placeholder="3">
+          </div>
+
+          <div>
+            <label>その他・ご要望</label>
+            <textarea name="memo" rows="4" placeholder="海鮮系を詳しく知りたい など"></textarea>
+          </div>
+
+          <button type="submit">
+            無料デリバリーを申し込む
+          </button>
+
+        </form>
+
+        <div class="note">
+          送信後、担当者よりご連絡いたします。
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    日本食研 Live試食会
+  </footer>
+
+</body>
+</html>
